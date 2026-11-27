@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dpt422oikuwr8"]
+
+[ext_resource type="StyleBox" uid="uid://63jehe1k43vc" path="res://src/ui/theme/glass_panel.tres" id="1_6rgbu"]
+[ext_resource type="Texture2D" uid="uid://bf6v0gril4qlj" path="res://graphics/ui/inventory_items/Equipment.png" id="1_hb1yn"]
+[ext_resource type="PackedScene" uid="uid://dxo3l5pdsr6ed" path="res://src/ui/pausable_windows/inventory/items/sword_slot.tscn" id="2_0wl3x"]
+[ext_resource type="PackedScene" uid="uid://bor70bcvh7wmg" path="res://src/ui/pausable_windows/inventory/items/helmet_slot.tscn" id="3_0usul"]
+[ext_resource type="PackedScene" uid="uid://btw2y4qci83w1" path="res://src/ui/pausable_windows/inventory/items/chest_slot.tscn" id="6_wtmdm"]
+[ext_resource type="PackedScene" uid="uid://cv0ktvc4egjod" path="res://src/ui/pausable_windows/inventory/items/empty_slot.tscn" id="6_y0vj0"]
+[ext_resource type="PackedScene" uid="uid://bhgexn5bxaygn" path="res://src/ui/pausable_windows/inventory/items/ring_slot.tscn" id="8_apfc6"]
+[ext_resource type="PackedScene" uid="uid://c4j37xosl8mt" path="res://src/ui/pausable_windows/inventory/items/leg_slot.tscn" id="9_nmxgk"]
+[ext_resource type="PackedScene" uid="uid://bbiw82kgd0llh" path="res://src/ui/pausable_windows/inventory/items/ring_2_slot.tscn" id="10_cf5s7"]
+[ext_resource type="PackedScene" uid="uid://c12dtqddcccom" path="res://src/ui/pausable_windows/inventory/items/amulet_slot.tscn" id="11_wbf2q"]
+[ext_resource type="PackedScene" uid="uid://c4xvg455x7pq2" path="res://src/ui/pausable_windows/inventory/items/feet_slot.tscn" id="12_xej51"]
+
+[node name="Equipment" type="MarginContainer" unique_id=788847305]
+offset_right = 250.0
+offset_bottom = 356.0
+texture_filter = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1102410789]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_6rgbu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=695635814]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1582119732]
+layout_mode = 2
+theme_override_constants/margin_top = 15
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer" unique_id=1557113047]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PanelTitle"
+text = "Equipment"
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=513969898]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/MarginContainer2" unique_id=1290319533]
+custom_minimum_size = Vector2(190, 64)
+layout_mode = 2
+texture = ExtResource("1_hb1yn")
+expand_mode = 5
+
+[node name="Slots" type="GridContainer" parent="PanelContainer/VBoxContainer/MarginContainer2" unique_id=1848550518]
+layout_mode = 2
+columns = 3
+
+[node name="AmuletSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=1085463651 instance=ExtResource("11_wbf2q")]
+layout_mode = 2
+
+[node name="HelmetSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=1734881242 instance=ExtResource("3_0usul")]
+layout_mode = 2
+
+[node name="EmptySlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=413702568 instance=ExtResource("6_y0vj0")]
+layout_mode = 2
+
+[node name="SwordSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=1387329329 instance=ExtResource("2_0wl3x")]
+layout_mode = 2
+
+[node name="ChestSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=1310933656 instance=ExtResource("6_wtmdm")]
+layout_mode = 2
+
+[node name="EmptySlot2" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=838298861 instance=ExtResource("6_y0vj0")]
+layout_mode = 2
+
+[node name="RingSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=639785689 instance=ExtResource("8_apfc6")]
+layout_mode = 2
+
+[node name="LegSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=1825228911 instance=ExtResource("9_nmxgk")]
+layout_mode = 2
+
+[node name="Ring2Slot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=618413586 instance=ExtResource("10_cf5s7")]
+layout_mode = 2
+
+[node name="EmptySlot3" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=919826084 instance=ExtResource("6_y0vj0")]
+layout_mode = 2
+
+[node name="FeetSlot" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=1774038455 instance=ExtResource("12_xej51")]
+layout_mode = 2
+
+[node name="EmptySlot4" parent="PanelContainer/VBoxContainer/MarginContainer2/Slots" unique_id=441372449 instance=ExtResource("6_y0vj0")]
+layout_mode = 2

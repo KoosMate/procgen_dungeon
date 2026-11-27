@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbiw82kgd0llh"]
+
+[ext_resource type="PackedScene" uid="uid://bix05xid2w6wu" path="res://src/ui/pausable_windows/inventory/items/equipment_item_slot.tscn" id="1_ycc4f"]
+[ext_resource type="Texture2D" uid="uid://dsknkh1ttvmew" path="res://graphics/ui/inventory_items/ring_slot.png" id="2_s7yuu"]
+
+[node name="Ring2Slot" instance=ExtResource("1_ycc4f")]
+
+[node name="BG" parent="MarginContainer" index="0"]
+texture = ExtResource("2_s7yuu")

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://beshn105mf0j0"]
+
+[ext_resource type="Script" uid="uid://d00oxp0x74244" path="res://src/interactables/interactable.gd" id="1_pi381"]
+[ext_resource type="Texture2D" uid="uid://bc5hj0lh6x6v1" path="res://graphics/ui/kenney_prompts/Keyboard & Mouse/keyboard_f_outline.svg" id="2_maadn"]
+
+[node name="Interactable" type="Area3D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pi381")
+interaction_btn_texture = ExtResource("2_maadn")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

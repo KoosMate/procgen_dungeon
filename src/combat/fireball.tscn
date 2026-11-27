@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/fireball.gd" id="1_fireball"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fireball"]
+radius = 0.09
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0.08, 0.04, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.82, 0.035, 0.015, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_core"]
+material = SubResource("StandardMaterial3D_red")
+radius = 0.09
+height = 0.18
+radial_segments = 24
+rings = 12
+
+[node name="Fireball" type="Area3D"]
+collision_layer = 0
+collision_mask = 284
+monitoring = false
+monitorable = false
+script = ExtResource("1_fireball")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_fireball")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_core")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d161nfas1p03q"]
+
+[ext_resource type="PackedScene" uid="uid://cg5q4uiwyyqg2" path="res://src/objects/dungeon/chest_imported.tscn" id="2_bghbh"]
+[ext_resource type="Script" uid="uid://bkv8haeoo2hwb" path="res://src/objects/dungeon/treasure_chest.gd" id="2_n6npv"]
+[ext_resource type="PackedScene" uid="uid://beshn105mf0j0" path="res://src/interactables/interactable.tscn" id="3_s12p5"]
+[ext_resource type="Script" uid="uid://l6240ayh0n07" path="res://src/interactables/chest_interactable.gd" id="4_qtgc6"]
+[ext_resource type="PackedScene" uid="uid://bjbs8f2oefi1j" path="res://src/ui/minimal_interaction_prompt.tscn" id="5_prompt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhfn7"]
+size = Vector3(0.536011, 0.577339, 0.461914)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11r21"]
+size = Vector3(0.9, 0.75, 1.1)
+
+[node name="TreasureChest" type="StaticBody3D" unique_id=620630146]
+collision_layer = 16
+collision_mask = 130
+script = ExtResource("2_n6npv")
+
+[node name="ChestModel" parent="." unique_id=556167574 instance=ExtResource("2_bghbh")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=252560330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00543213, 0.292408, 0)
+shape = SubResource("BoxShape3D_mhfn7")
+
+[node name="ChestInteractable" parent="." unique_id=1823287816 instance=ExtResource("3_s12p5")]
+script = ExtResource("4_qtgc6")
+interaction_name = "Treasure Chest"
+interaction_text = "Open"
+interaction_prompt_scene = ExtResource("5_prompt")
+interaction_prompt_offset = Vector3(0, 0.95, 0)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="ChestInteractable" unique_id=553720029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.196051, 0.227747)
+shape = SubResource("BoxShape3D_11r21")

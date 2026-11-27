@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bjbs8f2oefi1j"]
+
+[ext_resource type="Script" uid="uid://crcxpaedp1nii" path="res://src/ui/minimal_interaction_prompt.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c5e7uderqeibo" path="res://graphics/ui/general/interaction_prompt_backdrop.svg" id="2_backdrop"]
+
+[node name="MinimalInteractionPrompt" type="Node3D" unique_id=327578749]
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="Sprite3D" parent="." unique_id=453410850]
+pixel_size = 0.004265
+billboard = 1
+no_depth_test = true
+texture_filter = 1
+render_priority = 1
+texture = ExtResource("2_backdrop")
+
+[node name="Prompt" type="Sprite3D" parent="." unique_id=1409580924]
+pixel_size = 0.0035255
+billboard = 1
+no_depth_test = true
+texture_filter = 1
+render_priority = 2

@@ -1,0 +1,39 @@
+[gd_resource type="Environment" format=3 uid="uid://c5tbc3c23tii"]
+
+[ext_resource type="Texture2D" uid="uid://oee2weu0w4x8" path="res://graphics/sky/Sky_Day_BlueSky_Equirect.webp" id="1_3x8m4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_eajrg"]
+panorama = ExtResource("1_3x8m4")
+
+[sub_resource type="Sky" id="Sky_xr8w5"]
+sky_material = SubResource("PanoramaSkyMaterial_eajrg")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_xr8w5")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.6, 0.7, 1)
+ambient_light_sky_contribution = 0.7
+tonemap_mode = 2
+tonemap_exposure = 1.1
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 0.5
+ssao_intensity = 1.5
+ssao_power = 1.8
+ssao_light_affect = 0.1
+ssil_radius = 0.5
+glow_enabled = true
+glow_intensity = 0.6
+glow_blend_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.657675, 0.7322376, 0.86911875, 1)
+fog_light_energy = 1.5
+fog_density = 1.0
+fog_sky_affect = 0.1
+fog_depth_begin = 15.0
+fog_depth_end = 55.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.08

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://5v1khqf461i6"]
+
+[ext_resource type="PackedScene" uid="uid://dwdtnu4q5sm1e" path="res://src/enemies/base_enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://3gw6b4pcghi1" path="res://graphics/3d/KayKit - Skeletons 1.1 EXTRA/characters/Skeleton_Rogue.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://8fye3xmrstlm" path="res://graphics/3d/KayKit - Skeletons 1.1 EXTRA/assets/Skeleton_Dagger.gltf" id="3_weapon"]
+[ext_resource type="AnimationLibrary" uid="uid://dx5ud8elhi2bj" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_General.glb" id="4_general"]
+[ext_resource type="AnimationLibrary" uid="uid://bhw6htk1jhxic" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_MovementBasic.glb" id="5_movement_basic"]
+[ext_resource type="AnimationLibrary" uid="uid://dwg2v7xvyj7g4" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_CombatRanged.glb" id="7_combat_ranged"]
+[ext_resource type="AnimationLibrary" uid="uid://bj1l06prl0slg" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_MovementAdvanced.glb" id="8_movement_advanced"]
+[ext_resource type="AnimationLibrary" uid="uid://c1qci7v4xrr22" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_Simulation.glb" id="9_simulation"]
+[ext_resource type="AnimationLibrary" uid="uid://c57fodih4rk8j" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_Special.glb" id="10_special"]
+[ext_resource type="AnimationLibrary" uid="uid://b05m3wbrwfb2d" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Medium/Rig_Medium_Tools.glb" id="11_tools"]
+
+[node name="SkeletonRogue" unique_id=1685931467 instance=ExtResource("1_base")]
+max_health = 18
+max_poise = 20.0
+gold_reward = 2
+walk_speed = 1.04
+chase_speed = 2.5
+strafe_speed = 1.92
+melee_damage = 9
+melee_reach = 0.75
+melee_windup = 0.45
+melee_recovery = 0.38
+melee_cooldown = 0.45
+melee_step_speed = 1.2
+
+[node name="CharacterModel" parent="Meshes" parent_id_path=PackedInt32Array(1242531002) index="0" unique_id=241127233 instance=ExtResource("2_model")]
+
+[node name="RightDaggerAttachment" type="BoneAttachment3D" parent="Meshes" parent_id_path=PackedInt32Array(1242531002) index="1" unique_id=1777343728]
+transform = Transform3D(0.62155515, -0.75043213, -0.2247663, -0.2440395, 0.08715579, -0.96584034, 0.7443871, 0.6551751, -0.12896305, -0.24258074, 0.8206604, 0.54926276)
+bone_name = "handslot.r"
+bone_idx = 12
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig_Medium/Skeleton3D")
+
+[node name="RightDagger" parent="Meshes/RightDaggerAttachment" index="0" unique_id=919805327 instance=ExtResource("3_weapon")]
+transform = Transform3D(-1, 0, 0, 0, 1, -8.742278e-08, 0, 8.742278e-08, 1, 0, 0, 0)
+
+[node name="LeftDaggerAttachment" type="BoneAttachment3D" parent="Meshes" parent_id_path=PackedInt32Array(1242531002) index="2" unique_id=228676261]
+transform = Transform3D(-0.3777368, -0.8184188, 0.43301803, 0.6632509, 0.08715573, 0.743304, -0.64607406, 0.5679732, 0.5098955, 0.27730614, 0.6913135, 0.34875306)
+bone_name = "handslot.l"
+bone_idx = 17
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig_Medium/Skeleton3D")
+
+[node name="LeftDagger" parent="Meshes/LeftDaggerAttachment" index="0" unique_id=864157072 instance=ExtResource("3_weapon")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=231976065]
+root_node = NodePath("../Meshes/CharacterModel")
+libraries/combat_ranged = ExtResource("7_combat_ranged")
+libraries/general = ExtResource("4_general")
+libraries/movement_advanced = ExtResource("8_movement_advanced")
+libraries/movement_basic = ExtResource("5_movement_basic")
+libraries/simulation = ExtResource("9_simulation")
+libraries/special = ExtResource("10_special")
+libraries/tools = ExtResource("11_tools")

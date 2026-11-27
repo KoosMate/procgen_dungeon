@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4xvg455x7pq2"]
+
+[ext_resource type="PackedScene" uid="uid://bix05xid2w6wu" path="res://src/ui/pausable_windows/inventory/items/equipment_item_slot.tscn" id="1_b42mb"]
+[ext_resource type="Texture2D" uid="uid://bjtfemheunev7" path="res://graphics/ui/inventory_items/feet_slot.png" id="2_fo8y8"]
+
+[node name="FeetSlot" instance=ExtResource("1_b42mb")]
+
+[node name="BG" parent="MarginContainer" index="0"]
+texture = ExtResource("2_fo8y8")

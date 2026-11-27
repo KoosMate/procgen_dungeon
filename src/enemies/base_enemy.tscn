@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dwdtnu4q5sm1e"]
+
+[ext_resource type="Script" uid="uid://ci0ag747s75p4" path="res://src/enemies/base_enemy.gd" id="1_an4s2"]
+[ext_resource type="Script" uid="uid://3nhd5q6mruxx" path="res://src/enemies/states/enemy_state_machine.gd" id="2_a8l24"]
+[ext_resource type="Shape3D" uid="uid://cd1ypu0t7tulg" path="res://src/enemies/base_enemy_collision_shape.tres" id="2_es1bx"]
+[ext_resource type="Shape3D" uid="uid://ck5rny5xcpggl" path="res://src/enemies/base_enemy_detection_area.tres" id="2_gejam"]
+[ext_resource type="Script" uid="uid://cwria153gr26m" path="res://src/enemies/states/idle.gd" id="3_bqooq"]
+[ext_resource type="Script" uid="uid://cibr1qca7tfq" path="res://src/enemies/states/chase_player.gd" id="4_6rkdb"]
+[ext_resource type="Script" uid="uid://l8b4m0bxf4vx" path="res://src/enemies/states/alarmed.gd" id="4_alrm"]
+[ext_resource type="Script" uid="uid://68ovbmhnt8t2" path="res://src/enemies/states/search_player.gd" id="4_srch"]
+[ext_resource type="Script" uid="uid://cjvtftstxlbe2" path="res://src/enemies/states/melee_attack.gd" id="5_melee"]
+[ext_resource type="Script" uid="uid://bfmv37h7agawm" path="res://src/enemies/states/hurt.gd" id="6_hrt"]
+[ext_resource type="Script" uid="uid://cqoa8ononknrm" path="res://src/enemies/states/death.gd" id="7_dth"]
+[ext_resource type="Script" uid="uid://b40pmscdo4wnk" path="res://src/combat/hurtbox.gd" id="8_hbx"]
+[ext_resource type="Script" uid="uid://cav8emm5572vk" path="res://src/combat/hit_flash.gd" id="10_hfl"]
+
+[node name="BaseEnemy" type="CharacterBody3D" unique_id=1969398013 groups=["Enemy"]]
+collision_layer = 128
+collision_mask = 222
+script = ExtResource("1_an4s2")
+corpse_sink_duration = 3.0
+corpse_sink_distance = 0.5
+
+[node name="Meshes" type="Node3D" parent="." unique_id=1242531002]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=735171638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3835, 0)
+shape = ExtResource("2_es1bx")
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1088929930]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1220674352]
+shape = ExtResource("2_gejam")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=489358038]
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_hbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=849511963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3835, 0)
+shape = ExtResource("2_es1bx")
+
+[node name="HitFlash" type="Node" parent="." unique_id=1745094799]
+script = ExtResource("10_hfl")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1383712362 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_a8l24")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=264521843]
+script = ExtResource("3_bqooq")
+
+[node name="ChasePlayer" type="Node" parent="StateMachine" unique_id=521300181]
+script = ExtResource("4_6rkdb")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=1399308410]
+script = ExtResource("6_hrt")
+
+[node name="MeleeAttack" type="Node" parent="StateMachine" unique_id=1514761917]
+script = ExtResource("5_melee")
+
+[node name="Death" type="Node" parent="StateMachine" unique_id=1964173381]
+script = ExtResource("7_dth")
+
+[node name="WaitingTime" type="Timer" parent="StateMachine" unique_id=2011162476]
+
+[node name="Alarmed" type="Node" parent="StateMachine" unique_id=1794206351]
+script = ExtResource("4_alrm")
+
+[node name="SearchPlayer" type="Node" parent="StateMachine" unique_id=1794206352]
+script = ExtResource("4_srch")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="timeout" from="StateMachine/WaitingTime" to="StateMachine/Idle" method="_on_waiting_time_timeout"]

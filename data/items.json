@@ -1,0 +1,169 @@
+{
+	"wooden_sword": {
+		"type": "weapon", "slot": "sword", "tier": "wooden",
+		"name": "Wooden Sword",
+		"icon": "res://graphics/ui/pixel_art_icons/wooden_sword.png",
+		"damage": 4, "attack_speed": 1.15, "armor_pierce": 0
+	},
+	"copper_sword": {
+		"type": "weapon", "slot": "sword", "tier": "copper",
+		"name": "Copper Sword",
+		"icon": "res://graphics/ui/pixel_art_icons/copper_sword.png",
+		"damage": 8, "attack_speed": 1.1, "armor_pierce": 2,
+		"cost": {"gold": 75, "wood": 2, "copper_bar": 4}
+	},
+	"silver_sword": {
+		"type": "weapon", "slot": "sword", "tier": "silver",
+		"name": "Silver Sword",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_sword.png",
+		"damage": 13, "attack_speed": 1.05, "armor_pierce": 4,
+		"cost": {"gold": 140, "wood": 2, "silver_bar": 5}
+	},
+	"golden_sword": {
+		"type": "weapon", "slot": "sword", "tier": "golden",
+		"name": "Golden Sword",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_sword.png",
+		"damage": 19, "attack_speed": 1.0, "armor_pierce": 6,
+		"cost": {"gold": 260, "wood": 2, "golden_bar": 8}
+	},
+	"wooden_helmet": {
+		"type": "armor", "slot": "helmet", "tier": "wooden",
+		"name": "Wooden Helmet",
+		"icon": "res://graphics/ui/pixel_art_icons/wooden_helmet.png",
+		"armor": 2,
+		"cost": {"gold": 12, "wood": 3}
+	},
+	"copper_helmet": {
+		"type": "armor", "slot": "helmet", "tier": "copper",
+		"name": "Copper Helmet",
+		"icon": "res://graphics/ui/pixel_art_icons/copper_helmet.png",
+		"armor": 4,
+		"cost": {"gold": 55, "wood": 1, "copper_bar": 3}
+	},
+	"silver_helmet": {
+		"type": "armor", "slot": "helmet", "tier": "silver",
+		"name": "Silver Helmet",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_helmet.png",
+		"armor": 6,
+		"cost": {"gold": 100, "wood": 1, "silver_bar": 4}
+	},
+	"golden_helmet": {
+		"type": "armor", "slot": "helmet", "tier": "golden",
+		"name": "Golden Helmet",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_helmet.png",
+		"armor": 9,
+		"cost": {"gold": 200, "wood": 1, "golden_bar": 6}
+	},
+	"wooden_chest": {
+		"type": "armor", "slot": "chest", "tier": "wooden",
+		"name": "Wooden Breastplate",
+		"icon": "res://graphics/ui/pixel_art_icons/wooden_chest.png",
+		"armor": 4,
+		"cost": {"gold": 20, "wood": 5}
+	},
+	"copper_chest": {
+		"type": "armor", "slot": "chest", "tier": "copper",
+		"name": "Copper Breastplate",
+		"icon": "res://graphics/ui/pixel_art_icons/copper_chest.png",
+		"armor": 7,
+		"cost": {"gold": 90, "wood": 2, "copper_bar": 6}
+	},
+	"silver_chest": {
+		"type": "armor", "slot": "chest", "tier": "silver",
+		"name": "Silver Breastplate",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_chest.png",
+		"armor": 11,
+		"cost": {"gold": 180, "wood": 2, "silver_bar": 8}
+	},
+	"golden_chest": {
+		"type": "armor", "slot": "chest", "tier": "golden",
+		"name": "Golden Breastplate",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_chest.png",
+		"armor": 16,
+		"cost": {"gold": 340, "wood": 2, "golden_bar": 12}
+	},
+	"wooden_legs": {
+		"type": "armor", "slot": "legs", "tier": "wooden",
+		"name": "Wooden Leg Guards",
+		"icon": "res://graphics/ui/pixel_art_icons/wooden_legs.png",
+		"armor": 3,
+		"cost": {"gold": 16, "wood": 4}
+	},
+	"copper_legs": {
+		"type": "armor", "slot": "legs", "tier": "copper",
+		"name": "Copper Leg Guards",
+		"icon": "res://graphics/ui/pixel_art_icons/copper_legs.png",
+		"armor": 5,
+		"cost": {"gold": 70, "wood": 2, "copper_bar": 5}
+	},
+	"silver_legs": {
+		"type": "armor", "slot": "legs", "tier": "silver",
+		"name": "Silver Leg Guards",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_legs.png",
+		"armor": 8,
+		"cost": {"gold": 140, "wood": 2, "silver_bar": 6}
+	},
+	"golden_legs": {
+		"type": "armor", "slot": "legs", "tier": "golden",
+		"name": "Golden Leg Guards",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_legs.png",
+		"armor": 12,
+		"cost": {"gold": 260, "wood": 2, "golden_bar": 9}
+	},
+	"wooden_boots": {
+		"type": "armor", "slot": "feet", "tier": "wooden",
+		"name": "Wooden Clogs",
+		"icon": "res://graphics/ui/pixel_art_icons/wooden_boots.png",
+		"armor": 1,
+		"cost": {"gold": 10, "wood": 2}
+	},
+	"copper_boots": {
+		"type": "armor", "slot": "feet", "tier": "copper",
+		"name": "Copper Boots",
+		"icon": "res://graphics/ui/pixel_art_icons/copper_boots.png",
+		"armor": 3,
+		"cost": {"gold": 45, "wood": 1, "copper_bar": 3}
+	},
+	"silver_boots": {
+		"type": "armor", "slot": "feet", "tier": "silver",
+		"name": "Silver Boots",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_boots.png",
+		"armor": 5,
+		"cost": {"gold": 80, "wood": 1, "silver_bar": 4}
+	},
+	"golden_boots": {
+		"type": "armor", "slot": "feet", "tier": "golden",
+		"name": "Golden Boots",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_boots.png",
+		"armor": 7,
+		"cost": {"gold": 160, "wood": 1, "golden_bar": 6}
+	},
+	"silver_ring": {
+		"type": "accessory", "slot": "ring", "tier": "silver",
+		"name": "Silver Ring",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_ring.png",
+		"bonuses": {"damage": 1, "armor": 1},
+		"cost": {"gold": 180, "silver_bar": 4}
+	},
+	"golden_ring": {
+		"type": "accessory", "slot": "ring", "tier": "golden",
+		"name": "Golden Ring",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_ring.png",
+		"bonuses": {"damage": 2, "armor": 2},
+		"cost": {"gold": 340, "golden_bar": 6}
+	},
+	"silver_necklace": {
+		"type": "accessory", "slot": "necklace", "tier": "silver",
+		"name": "Silver Necklace",
+		"icon": "res://graphics/ui/pixel_art_icons/silver_necklace.png",
+		"bonuses": {"armor": 3},
+		"cost": {"gold": 200, "silver_bar": 5}
+	},
+	"golden_necklace": {
+		"type": "accessory", "slot": "necklace", "tier": "golden",
+		"name": "Golden Necklace",
+		"icon": "res://graphics/ui/pixel_art_icons/golden_necklace.png",
+		"bonuses": {"damage": 3, "armor": 1},
+		"cost": {"gold": 400, "golden_bar": 8}
+	}
+}

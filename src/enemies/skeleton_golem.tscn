@@ -1,0 +1,62 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" uid="uid://dwdtnu4q5sm1e" path="res://src/enemies/base_enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bi44mirykga1e" path="res://graphics/3d/KayKit_Skeletons_1.1_EXTRA/characters/Skeleton_Golem.glb" id="3_model"]
+[ext_resource type="AnimationLibrary" uid="uid://ctclh36xmoj7" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Large/Rig_Large_General.glb" id="4_general"]
+[ext_resource type="AnimationLibrary" uid="uid://c63w42vmmftsm" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Large/Rig_Large_MovementBasic.glb" id="5_movement_basic"]
+[ext_resource type="Shape3D" path="res://src/enemies/skeleton_golem_collision_shape.tres" id="7_shape"]
+[ext_resource type="PackedScene" uid="uid://660c7p3acjdp" path="res://graphics/3d/KayKit_Skeletons_1.1_EXTRA/assets/Skeleton_Mace_Large.gltf" id="8_weapon"]
+[ext_resource type="AnimationLibrary" uid="uid://j0dq8fir4bvj" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Large/Rig_Large_MovementAdvanced.glb" id="9_movement_advanced"]
+[ext_resource type="AnimationLibrary" uid="uid://2vsnxqwg08ka" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Large/Rig_Large_Simulation.glb" id="10_simulation"]
+[ext_resource type="AnimationLibrary" uid="uid://cmc8aqarjuwb4" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Large/Rig_Large_Special.glb" id="11_special"]
+[ext_resource type="AnimationLibrary" path="res://graphics/3d/KayKit - Character Animations 1.1/Rig_Large/Rig_Large_CombatMelee.glb" id="12_melee"]
+
+[node name="SkeletonGolem" instance=ExtResource("1_base")]
+armor = 8
+gold_reward = 6
+max_health = 180
+alert_duration = 0.0
+max_poise = 60.0
+melee_damage = 24
+melee_reach = 1.25
+melee_arc = 160.0
+melee_windup = 1.0
+melee_active_time = 0.25
+melee_recovery = 0.875
+melee_cooldown = 0.75
+melee_step_speed = 0.32
+melee_knockback = 5.0
+melee_library = ExtResource("12_melee")
+melee_anim = &"Melee_1H_Slash"
+melee_clip_start = 0.4
+melee_clip_end = 0.9
+melee_clip_settle = 1.566
+idle_anim = "general/Idle_A"
+walk_anim = "movement_basic/Walking_A"
+run_anim = "movement_basic/Running_A"
+hurt_anim = "general/Hit_A"
+death_anim = "general/Death_A"
+
+[node name="CharacterModel" parent="Meshes" index="0" instance=ExtResource("3_model")]
+
+[node name="MaceAttachment" type="BoneAttachment3D" parent="Meshes" index="1"]
+bone_name = "handslot.r"
+bone_idx = 22
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig_Large/Skeleton3D")
+
+[node name="SkeletonMaceLarge" parent="Meshes/MaceAttachment" index="0" instance=ExtResource("8_weapon")]
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.595, 0)
+shape = ExtResource("7_shape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+root_node = NodePath("../Meshes/CharacterModel")
+libraries = {
+&"general": ExtResource("4_general"),
+&"movement_advanced": ExtResource("9_movement_advanced"),
+&"movement_basic": ExtResource("5_movement_basic"),
+&"simulation": ExtResource("10_simulation"),
+&"special": ExtResource("11_special")
+}

@@ -1,0 +1,4 @@
+[gd_resource type="BoxShape3D" format=3 uid="uid://ddl5udm6ebaau"]
+
+[resource]
+size = Vector3(1, 0.20239258, 1)

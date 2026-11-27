@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b4pumv7q15rlf"]
+
+[ext_resource type="PackedScene" uid="uid://ckdjoceawmuek" path="res://src/npcs/npc_base.tscn" id="1_kfvom"]
+[ext_resource type="Resource" uid="uid://d2stw5q1thj0f" path="res://dialogue/town_wizard.dialogue" id="2_v064q"]
+[ext_resource type="PackedScene" uid="uid://b8i4ha8pkhdcp" path="res://graphics/3d/KayKit_Adventurers_2.0_EXTRA/Characters/Mage.glb" id="3_mage"]
+[ext_resource type="AnimationLibrary" uid="uid://dx5ud8elhi2bj" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_General.glb" id="4_general"]
+[ext_resource type="PackedScene" uid="uid://decoiuda5up0w" path="res://graphics/3d/KayKit_Adventurers_2.0_EXTRA/Assets/spellbook_open.gltf" id="5_tome"]
+[ext_resource type="Script" path="res://src/objects/lights/light_flicker.gd" id="6_flicker"]
+
+[node name="Town Wizard" unique_id=1849764778 instance=ExtResource("1_kfvom")]
+
+[node name="characterMedium" parent="." index="0"]
+visible = false
+
+[node name="DialogueInteractable" parent="." index="2"]
+dialogue_res = ExtResource("2_v064q")
+dialogue_start = "town_wizard_start"
+interaction_name = "Town Wizard"
+
+[node name="Mesh" parent="." index="3" unique_id=813967294 instance=ExtResource("3_mage")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="TomeAttachment" type="BoneAttachment3D" parent="." index="4" unique_id=19112942]
+transform = Transform3D(-0.49999946, -1.9880588e-07, -1.8405191e-07, -2.3302162e-07, -2.6548372e-07, 0.49999967, -2.379233e-07, 0.49999967, 3.117243e-07, 0.44156608, 0.52463055, -3.4120103e-07)
+bone_name = "handslot.l"
+bone_idx = 12
+use_external_skeleton = true
+external_skeleton = NodePath("../Mesh/Rig_Medium/Skeleton3D")
+
+[node name="SpellbookOpen" parent="TomeAttachment" index="0" unique_id=117920424 instance=ExtResource("5_tome")]
+transform = Transform3D(-0.11979841, -0.14678998, 0.9818865, -0.31101376, 0.9447757, 0.10329557, -0.9428258, -0.29300517, -0.15883625, 0.11770868, 0.33512414, 0.06746209)
+
+[node name="SpellbookLight" type="OmniLight3D" parent="TomeAttachment" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.34, 0.06)
+script = ExtResource("6_flicker")
+light_color = Color(0.38, 0.62, 1, 1)
+light_energy = 1.15
+light_indirect_energy = 0.25
+omni_range = 2.3
+omni_attenuation = 1.8
+distance_fade_enabled = true
+distance_fade_begin = 16.0
+distance_fade_length = 5.0
+flicker_amount = 0.06
+flicker_speed = 2.0
+phase_offset = 4.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=1080267044]
+root_node = NodePath("../Mesh")
+libraries/general = ExtResource("4_general")
+autoplay = &"general/Idle_A"

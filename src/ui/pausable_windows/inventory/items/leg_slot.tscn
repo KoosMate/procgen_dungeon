@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4j37xosl8mt"]
+
+[ext_resource type="PackedScene" uid="uid://bix05xid2w6wu" path="res://src/ui/pausable_windows/inventory/items/equipment_item_slot.tscn" id="1_f2bjc"]
+[ext_resource type="Texture2D" uid="uid://0vm5wwach275" path="res://graphics/ui/inventory_items/leg_slot.png" id="2_jm3a4"]
+
+[node name="LegSlot" instance=ExtResource("1_f2bjc")]
+
+[node name="BG" parent="MarginContainer" index="0"]
+texture = ExtResource("2_jm3a4")

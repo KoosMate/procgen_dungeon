@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bor70bcvh7wmg"]
+
+[ext_resource type="PackedScene" uid="uid://bix05xid2w6wu" path="res://src/ui/pausable_windows/inventory/items/equipment_item_slot.tscn" id="1_c0ffu"]
+[ext_resource type="Texture2D" uid="uid://dxgbig7jfa54f" path="res://graphics/ui/inventory_items/helmet_slot.png" id="2_nyikp"]
+
+[node name="HelmetSlot" instance=ExtResource("1_c0ffu")]
+
+[node name="BG" parent="MarginContainer" index="0"]
+texture = ExtResource("2_nyikp")
+
+[node name="ItemIcon" parent="MarginContainer/BG" index="0"]
+texture = null

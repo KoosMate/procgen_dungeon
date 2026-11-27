@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://ccc4s1p8hk38y"]
+
+[ext_resource type="Script" uid="uid://dmjuqbjfkk00p" path="res://src/ui/player_hud.gd" id="1_rkbbw"]
+[ext_resource type="Texture2D" uid="uid://bn651n6n7xi8d" path="res://graphics/ui/pixel_art_icons/37.png" id="2_eo2u6"]
+[ext_resource type="Texture2D" uid="uid://725bes7byrn0" path="res://graphics/ui/pixel_art_icons/25.png" id="2_tvoob"]
+[ext_resource type="StyleBox" uid="uid://63jehe1k43vc" path="res://src/ui/theme/glass_panel.tres" id="3_glass"]
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="4_theme"]
+[ext_resource type="Texture2D" uid="uid://b3u4o6twjsn5k" path="res://graphics/ui/pixel_art_icons/potion.png" id="7_bsm8u"]
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=311401440]
+script = ExtResource("1_rkbbw")
+
+[node name="Root" type="Control" parent="." unique_id=752793755]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Root" unique_id=324073932]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/MarginContainer" unique_id=663923270]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Upper" type="PanelContainer" parent="Root/MarginContainer/VBoxContainer" unique_id=1030853088]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_glass")
+
+[node name="Content" type="MarginContainer" parent="Root/MarginContainer/VBoxContainer/Upper" unique_id=683820246]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/MarginContainer/VBoxContainer/Upper/Content" unique_id=61540476]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/MarginContainer/VBoxContainer/Upper/Content/VBoxContainer" unique_id=1568758454]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TextureRect2" type="TextureRect" parent="Root/MarginContainer/VBoxContainer/Upper/Content/VBoxContainer/HBoxContainer" unique_id=967175342]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_eo2u6")
+
+[node name="HealthLabel" type="Label" parent="Root/MarginContainer/VBoxContainer/Upper/Content/VBoxContainer/HBoxContainer" unique_id=2093899585]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.85, 0.75, 1)
+text = "100"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Root/MarginContainer/VBoxContainer/Upper/Content/VBoxContainer/HBoxContainer" unique_id=867568895]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 10)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_theme")
+theme_type_variation = &"HealthBar"
+value = 100.0
+show_percentage = false
+
+[node name="Lower" type="PanelContainer" parent="Root/MarginContainer/VBoxContainer" unique_id=259229421]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = ExtResource("3_glass")
+
+[node name="Content" type="MarginContainer" parent="Root/MarginContainer/VBoxContainer/Lower" unique_id=919307503]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/MarginContainer/VBoxContainer/Lower/Content" unique_id=782840390]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/MarginContainer/VBoxContainer/Lower/Content/VBoxContainer" unique_id=1769888368]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TextureRect" type="TextureRect" parent="Root/MarginContainer/VBoxContainer/Lower/Content/VBoxContainer/HBoxContainer" unique_id=581024558]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_tvoob")
+
+[node name="GoldLabel" type="Label" parent="Root/MarginContainer/VBoxContainer/Lower/Content/VBoxContainer/HBoxContainer" unique_id=1868501544]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.65, 0.43, 1)
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="PotionField" type="MarginContainer" parent="." unique_id=1423263245]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_right = 260.0
+grow_vertical = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 25
+
+[node name="Panel" type="PanelContainer" parent="PotionField" unique_id=1213587758]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/panel = ExtResource("3_glass")
+
+[node name="Content" type="MarginContainer" parent="PotionField/Panel" unique_id=322365930]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PotionField/Panel/Content" unique_id=213253717]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="PotionIcon" type="TextureRect" parent="PotionField/Panel/Content/HBoxContainer" unique_id=800230080]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7_bsm8u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PotionLabel" type="Label" parent="PotionField/Panel/Content/HBoxContainer" unique_id=2058046840]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HelperPrompts" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = 32.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+theme_override_constants/separation = 2

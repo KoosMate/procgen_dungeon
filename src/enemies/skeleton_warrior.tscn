@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://w1ubsoj8cbrb"]
+
+[ext_resource type="PackedScene" uid="uid://dwdtnu4q5sm1e" path="res://src/enemies/base_enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://0w4qg6knpw03" path="res://graphics/3d/KayKit_Skeletons_1.1_EXTRA/characters/Skeleton_Warrior.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://ckeem8p46aew2" path="res://graphics/3d/KayKit_Skeletons_1.1_EXTRA/assets/Skeleton_Axe.gltf" id="3_weapon"]
+[ext_resource type="AnimationLibrary" uid="uid://dx5ud8elhi2bj" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_General.glb" id="4_general"]
+[ext_resource type="AnimationLibrary" uid="uid://bhw6htk1jhxic" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_MovementBasic.glb" id="5_movement_basic"]
+[ext_resource type="AnimationLibrary" uid="uid://dwg2v7xvyj7g4" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_CombatRanged.glb" id="7_combat_ranged"]
+[ext_resource type="AnimationLibrary" uid="uid://bj1l06prl0slg" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_MovementAdvanced.glb" id="8_movement_advanced"]
+[ext_resource type="AnimationLibrary" uid="uid://c1qci7v4xrr22" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Simulation.glb" id="9_simulation"]
+[ext_resource type="AnimationLibrary" uid="uid://c57fodih4rk8j" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Special.glb" id="10_special"]
+[ext_resource type="AnimationLibrary" uid="uid://b05m3wbrwfb2d" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Tools.glb" id="11_tools"]
+
+[node name="SkeletonWarrior" instance=ExtResource("1_base")]
+armor = 5
+max_health = 38
+max_poise = 40.0
+gold_reward = 3
+walk_speed = 0.64
+chase_speed = 1.65
+size_multiplier = 1.25
+melee_damage = 14
+melee_windup = 0.6875
+melee_recovery = 0.5625
+idle_anim = "general/Idle_B"
+walk_anim = "movement_basic/Walking_A"
+run_anim = "movement_basic/Running_B"
+hurt_anim = ""
+death_anim = "special/Skeletons_Death"
+
+[node name="CharacterModel" parent="Meshes" index="0" instance=ExtResource("2_model")]
+
+[node name="AxeAttachment" type="BoneAttachment3D" parent="Meshes" index="1"]
+bone_name = "handslot.r"
+bone_idx = 8
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig_Medium/Skeleton3D")
+
+[node name="SkeletonAxe" parent="Meshes/AxeAttachment" index="0" instance=ExtResource("3_weapon")]
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00281291, 0.3835, -0.00178492)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+root_node = NodePath("../Meshes/CharacterModel")
+libraries = {
+&"combat_ranged": ExtResource("7_combat_ranged"),
+&"general": ExtResource("4_general"),
+&"movement_advanced": ExtResource("8_movement_advanced"),
+&"movement_basic": ExtResource("5_movement_basic"),
+&"simulation": ExtResource("9_simulation"),
+&"special": ExtResource("10_special"),
+&"tools": ExtResource("11_tools")
+}

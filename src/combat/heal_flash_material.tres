@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "HealFlash"
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.25, 0.8, 0.35, 1)
+disable_receive_shadows = true

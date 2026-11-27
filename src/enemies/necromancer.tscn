@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dbrs1xbjtof7o"]
+
+[ext_resource type="PackedScene" uid="uid://dwdtnu4q5sm1e" path="res://src/enemies/base_enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ctqbr0sl137ba" path="res://graphics/3d/KayKit_Skeletons_1.1_EXTRA/characters/Necromancer.glb" id="3_model"]
+[ext_resource type="AnimationLibrary" uid="uid://dx5ud8elhi2bj" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_General.glb" id="4_general"]
+[ext_resource type="PackedScene" uid="uid://8fye3xmrstlm" path="res://graphics/3d/KayKit_Skeletons_1.1_EXTRA/assets/Skeleton_Dagger.gltf" id="4_hhcti"]
+[ext_resource type="AnimationLibrary" uid="uid://bhw6htk1jhxic" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_MovementBasic.glb" id="5_movement_basic"]
+[ext_resource type="AnimationLibrary" uid="uid://dwg2v7xvyj7g4" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_CombatRanged.glb" id="8_combat_ranged"]
+[ext_resource type="AnimationLibrary" uid="uid://bj1l06prl0slg" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_MovementAdvanced.glb" id="9_movement_advanced"]
+[ext_resource type="AnimationLibrary" uid="uid://c1qci7v4xrr22" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Simulation.glb" id="10_simulation"]
+[ext_resource type="AnimationLibrary" uid="uid://c57fodih4rk8j" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Special.glb" id="11_special"]
+[ext_resource type="AnimationLibrary" uid="uid://b05m3wbrwfb2d" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Tools.glb" id="12_tools"]
+[ext_resource type="Script" uid="uid://cdky6ibtbh8cw" path="res://src/enemies/necromancer.gd" id="13_necro"]
+[ext_resource type="Script" uid="uid://csmo8f3kvrk8w" path="res://src/enemies/states/summon.gd" id="14_summon"]
+[ext_resource type="Script" uid="uid://c5ne3a17fe6av" path="res://src/enemies/states/keep_distance.gd" id="15_keep"]
+
+[node name="Necromancer" unique_id=263155082 instance=ExtResource("1_base")]
+armor = 2
+script = ExtResource("13_necro")
+max_summoned_minions = 4
+summon_cooldown = 18.0
+summon_anim = "combat_ranged/Ranged_Magic_Summon"
+summon_speed = 1.6
+keep_away_distance = 3.0
+max_health = 30
+max_poise = 30.0
+gold_reward = 4
+strafe_speed = 1.76
+corpse_lifetime = 10.0
+idle_anim = "general/Idle_A"
+walk_anim = "movement_basic/Walking_A"
+run_anim = "movement_basic/Running_A"
+hurt_anim = "general/Hit_A"
+death_anim = "general/Death_A"
+
+[node name="CharacterModel" parent="Meshes" parent_id_path=PackedInt32Array(1242531002) index="0" unique_id=1147150797 instance=ExtResource("3_model")]
+
+[node name="DaggerAttachment" type="BoneAttachment3D" parent="Meshes" parent_id_path=PackedInt32Array(1242531002) index="1" unique_id=2073094438]
+transform = Transform3D(4.2446624e-07, -0.14989452, -0.9887013, -0.99999905, 5.960455e-08, -1.4425815e-07, -3.0008258e-07, 0.98870116, -0.14989462, -0.49106094, 0.6410296, 0.10659539)
+bone_name = "handslot.r"
+bone_idx = 18
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterModel/Rig_Medium/Skeleton3D")
+
+[node name="Skeleton_Dagger" parent="Meshes/DaggerAttachment" index="0" unique_id=90606863 instance=ExtResource("4_hhcti")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=1965249031]
+root_node = NodePath("../Meshes/CharacterModel")
+libraries/combat_ranged = ExtResource("8_combat_ranged")
+libraries/general = ExtResource("4_general")
+libraries/movement_advanced = ExtResource("9_movement_advanced")
+libraries/movement_basic = ExtResource("5_movement_basic")
+libraries/simulation = ExtResource("10_simulation")
+libraries/special = ExtResource("11_special")
+libraries/tools = ExtResource("12_tools")
+
+[node name="Summon" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1383712362) index="5" unique_id=1199244312]
+script = ExtResource("14_summon")
+
+[node name="KeepDistance" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1383712362) index="6" unique_id=1199244313]
+script = ExtResource("15_keep")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c12dtqddcccom"]
+
+[ext_resource type="PackedScene" uid="uid://bix05xid2w6wu" path="res://src/ui/pausable_windows/inventory/items/equipment_item_slot.tscn" id="1_v14jm"]
+[ext_resource type="Texture2D" uid="uid://rsef2d2exlc3" path="res://graphics/ui/inventory_items/amulet_slot.png" id="2_r07da"]
+
+[node name="AmuletSlot" instance=ExtResource("1_v14jm")]
+
+[node name="BG" parent="MarginContainer" index="0"]
+texture = ExtResource("2_r07da")

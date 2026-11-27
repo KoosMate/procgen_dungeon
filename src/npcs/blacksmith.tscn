@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://brcipfnhwu10b"]
+
+[ext_resource type="PackedScene" uid="uid://ckdjoceawmuek" path="res://src/npcs/npc_base.tscn" id="1_la8pr"]
+[ext_resource type="Resource" uid="uid://dy4t0eabhfip6" path="res://dialogue/blacksmith.dialogue" id="2_jqfn7"]
+[ext_resource type="PackedScene" uid="uid://dm5y58ek3j4g5" path="res://graphics/3d/KayKit_Adventurers_2.0_EXTRA/Characters/Engineer.glb" id="3_engineer"]
+[ext_resource type="PackedScene" uid="uid://bi63lbxguhpdi" path="res://graphics/3d/my_work/blacksmith_hammer.gltf" id="4_eqkm7"]
+[ext_resource type="AnimationLibrary" uid="uid://b05m3wbrwfb2d" path="res://graphics/3d/KayKit_Character_Animations_1.1/Rig_Medium/Rig_Medium_Tools.glb" id="4_tools"]
+
+[node name="Blacksmith" unique_id=814385996 instance=ExtResource("1_la8pr")]
+
+[node name="characterMedium" parent="." index="0"]
+visible = false
+
+[node name="DialogueInteractable" parent="." index="2"]
+dialogue_res = ExtResource("2_jqfn7")
+dialogue_start = "blacksmith_start"
+interaction_name = "Blacksmith"
+
+[node name="Mesh" parent="." index="3" unique_id=788664622 instance=ExtResource("3_engineer")]
+
+[node name="WrenchAttachment" type="BoneAttachment3D" parent="." index="4" unique_id=215029269]
+transform = Transform3D(-0.999999, 4.6839313e-07, 4.5751068e-07, 3.9800034e-07, -5.8875344e-07, 0.9999995, 3.9761647e-07, 0.9999995, 5.358822e-07, -0.8831323, 1.0492611, -7.288476e-07)
+bone_name = "handslot.r"
+bone_idx = 22
+use_external_skeleton = true
+external_skeleton = NodePath("../Mesh/Rig_Medium/Skeleton3D")
+
+[node name="blacksmith_hammer" parent="WrenchAttachment" index="0" unique_id=1421572329 instance=ExtResource("4_eqkm7")]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=1863922532]
+root_node = NodePath("../Mesh")
+libraries/tools = ExtResource("4_tools")
+autoplay = &"tools/Hammering"

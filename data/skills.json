@@ -1,0 +1,48 @@
+{
+	"honed_edge": {
+		"name": "Honed Edge",
+		"branch": "offense",
+		"cost": 80,
+		"bonuses": {"damage": 2}
+	},
+	"brutal_edge": {
+		"name": "Brutal Edge",
+		"branch": "offense",
+		"cost": 200,
+		"requires": "honed_edge",
+		"bonuses": {"damage": 3}
+	},
+	"bloodletting": {
+		"name": "Bloodletting",
+		"branch": "offense",
+		"cost": 400,
+		"requires": "brutal_edge",
+		"bonuses": {"bleed_damage": 1}
+	},
+	"stone_skin": {
+		"name": "Stone Skin",
+		"branch": "defense",
+		"cost": 80,
+		"bonuses": {"armor": 3}
+	},
+	"iron_skin": {
+		"name": "Iron Skin",
+		"branch": "defense",
+		"cost": 200,
+		"requires": "stone_skin",
+		"bonuses": {"armor": 5}
+	},
+	"fleet_foot": {
+		"name": "Fleet Foot",
+		"branch": "mobility",
+		"cost": 120,
+		"bonuses": {"speed": 1}
+	},
+	"shadow_step": {
+		"name": "Shadow Step",
+		"branch": "mobility",
+		"cost": 260,
+		"requires": "fleet_foot",
+		"bonuses": {"dodge_charges": 1}
+	}
+}

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bha38kfy223sg"]
+
+[ext_resource type="PackedScene" uid="uid://fcyoyw6g88ms" path="res://graphics/3d/KayKit - Dungeon/torch_lit.gltf" id="1_torch"]
+[ext_resource type="Script" uid="uid://o03iirbrj8kn" path="res://src/objects/lights/light_flicker.gd" id="4_flicker"]
+
+[node name="TorchLight" type="Node3D" unique_id=1775679294]
+
+[node name="TorchMesh" parent="." unique_id=1721271423 instance=ExtResource("1_torch")]
+visible = false
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1014716072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 2.5
+distance_fade_enabled = true
+distance_fade_begin = 18.0
+distance_fade_length = 6.0
+omni_range = 3.0
+omni_attenuation = 1.2
+script = ExtResource("4_flicker")

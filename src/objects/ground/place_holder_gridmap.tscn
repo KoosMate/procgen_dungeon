@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btpyf6sxuo2aq"]
+
+[ext_resource type="MeshLibrary" uid="uid://253aooswi8gw" path="res://graphics/meshes/placeholder_meshes.tres" id="1_sumed"]
+
+[node name="MyGridMap" type="GridMap" unique_id=1335382771]
+mesh_library = ExtResource("1_sumed")
+cell_size = Vector3(1, 1, 1)

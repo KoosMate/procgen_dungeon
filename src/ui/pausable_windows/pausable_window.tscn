@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0jyogo5ptnc2"]
+
+[ext_resource type="Script" uid="uid://f77imafwl5v" path="res://src/ui/pausable_windows/pausable_window.gd" id="1_s00db"]
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="3_theme"]
+
+[node name="PauseableWindow" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_s00db")
+
+[node name="PauseControl" type="Control" parent="."]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+
+[node name="ColorRect" type="ColorRect" parent="PauseControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.05, 0.04, 0.6)

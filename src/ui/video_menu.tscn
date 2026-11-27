@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://c2mhqvd48kx3e"]
+
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="1_f1yi4"]
+[ext_resource type="Script" uid="uid://bqx4vjm3nk2r7" path="res://src/ui/video_menu.gd" id="1_vmscr"]
+[ext_resource type="PackedScene" uid="uid://cvgb67pkunfsr" path="res://src/ui/popup_areyousure.tscn" id="3_nmkvj"]
+
+[node name="VideoMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_f1yi4")
+script = ExtResource("1_vmscr")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.095, 0.09, 0.075, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"MenuGlassPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 34
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Eyebrow" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuEyebrow"
+text = "SETTINGS"
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuHeadline"
+text = "Video"
+
+[node name="Divider" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuDivider"
+
+[node name="Fullscreen_HBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Fullscreen_HBox"]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Fullscreen"
+vertical_alignment = 1
+
+[node name="FullscreenButton" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Fullscreen_HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Off"
+
+[node name="Quality_HBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Quality_HBox"]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Quality"
+vertical_alignment = 1
+
+[node name="QualityButton" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Quality_HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuOptionButton"
+
+[node name="FooterDivider" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuDivider"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuActionButton"
+text = "BACK"
+alignment = 0
+
+[node name="UnsavedPopUp" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton" instance=ExtResource("3_nmkvj")]
+unique_name_in_owner = true
+visible = false
+label_text = "You have unsaved changes. Do you want to save?"
+
+[node name="SaveButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MenuPrimaryButton"
+text = "SAVE SETTINGS"
+alignment = 0
+
+[connection signal="toggled" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Fullscreen_HBox/FullscreenButton" to="." method="_on_fullscreen_button_toggled"]
+[connection signal="item_selected" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Quality_HBox/QualityButton" to="." method="_on_quality_button_item_selected"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="yes_pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton/UnsavedPopUp" to="." method="_on_unsaved_pop_up_yes_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]

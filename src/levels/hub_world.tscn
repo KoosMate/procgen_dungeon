@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cxf8w1oub7cns"]
+
+[ext_resource type="PackedScene" uid="uid://daf4mld8ctrdn" path="res://src/levels/base_level.tscn" id="1_p60s0"]
+[ext_resource type="PackedScene" uid="uid://ctyh60ojo388h" path="res://src/objects/ground/hub_world_environment.tscn" id="2_fsqjb"]
+[ext_resource type="PackedScene" uid="uid://brcipfnhwu10b" path="res://src/npcs/blacksmith.tscn" id="3_572ls"]
+[ext_resource type="PackedScene" uid="uid://b4pumv7q15rlf" path="res://src/npcs/town_wizard.tscn" id="4_wintu"]
+[ext_resource type="PackedScene" uid="uid://7ggsgp0bodok" path="res://graphics/3d/KayKit - Adventurers 2.0 EXTRA/Assets/sword_1handed.gltf" id="5_wpccq"]
+[ext_resource type="PackedScene" uid="uid://bsthj7uo06leg" path="res://src/ui/pausable_windows/dungeon_select.tscn" id="8_dsw"]
+[ext_resource type="PackedScene" path="res://src/ui/pausable_windows/skill_tree/skill_tree_screen.tscn" id="9_stw"]
+[ext_resource type="PackedScene" uid="uid://bha38kfy223sg" path="res://src/objects/lights/torch_light.tscn" id="10_torch"]
+[ext_resource type="Script" uid="uid://d2ev88rhg6c8r" path="res://src/levels/hub_world.gd" id="12_hub"]
+[ext_resource type="Script" uid="uid://o03iirbrj8kn" path="res://src/objects/lights/light_flicker.gd" id="13_flicker"]
+
+[node name="HubWorld" unique_id=1363244120 instance=ExtResource("1_p60s0")]
+script = ExtResource("12_hub")
+location_name = "Hub World"
+
+[node name="DirectionalLight3D" parent="." index="1" unique_id=1978439031]
+light_color = Color(0.38882014, 0.46529293, 0.13387865, 1)
+light_energy = 1.5
+light_bake_mode = 1
+
+[node name="Player" parent="." index="2" unique_id=1623894568]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 14, 0.4, 0)
+
+[node name="HubWorldEnvironment" parent="." index="3" unique_id=1111007758 instance=ExtResource("2_fsqjb")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="ScreenTransition" parent="." index="9" unique_id=1954967775]
+visible = true
+
+[node name="NPCs" type="Node3D" parent="." index="10" unique_id=662982842]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="Blacksmith" parent="NPCs" index="0" unique_id=1735126687 instance=ExtResource("3_572ls")]
+transform = Transform3D(-0.49330652, 0, 0.12941653, 0, 0.50999993, 0, -0.12941651, 0, -0.49330658, 2.5293772, 0.25855768, 4.064449)
+
+[node name="Town Wizard" parent="NPCs" index="1" unique_id=976824026 instance=ExtResource("4_wintu")]
+transform = Transform3D(0.75175434, 0, 0.2736162, 0, 0.8, 0, -0.2736162, 0, 0.75175434, 14.5, 0.2648551, -2)
+
+[node name="sword_1handed2" parent="NPCs" index="2" unique_id=1225283847 instance=ExtResource("5_wpccq")]
+transform = Transform3D(-0.23587498, -0.45780784, 1.0310423e-08, -2.2511367e-08, 9.840032e-16, -0.515, 0.45780784, -0.23587498, -2.0011418e-08, 3.0945427, 0.7646879, 3.754664)
+
+[node name="DungeonSelectWindow" parent="." index="11" unique_id=1230091245 instance=ExtResource("8_dsw")]
+
+[node name="SkillTreeWindow" parent="." index="12" unique_id=1269663081 instance=ExtResource("9_stw")]
+
+[node name="Lights" type="Node3D" parent="." index="13" unique_id=1086342371]
+
+[node name="ForgeLight" type="OmniLight3D" parent="Lights" index="0" unique_id=527996623]
+transform = Transform3D(0.53037477, -0.15981512, -0.8325634, -0.13302316, -0.98559386, 0.10444932, -0.8372619, 0.055352937, -0.5439932, 2.2340913, 0.793849, 2.6477168)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 3.0
+shadow_enabled = true
+shadow_bias = 0.08
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_shadow = 15.0
+distance_fade_length = 6.0
+omni_range = 3.5
+omni_attenuation = 1.4
+script = ExtResource("13_flicker")
+flicker_amount = 0.12
+flicker_speed = 8.5
+phase_offset = 1.4
+
+[node name="PortalTorch" parent="Lights" index="1" unique_id=330936742 instance=ExtResource("10_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -1.7)
+
+[node name="DungeonEntranceGlow" type="OmniLight3D" parent="Lights" index="2" unique_id=2088559981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.1, -2)
+light_color = Color(0.25, 0.55, 1, 1)
+light_energy = 1.35
+light_indirect_energy = 0.35
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 6.0
+omni_range = 4.0
+omni_attenuation = 1.65
+script = ExtResource("13_flicker")
+flicker_amount = 0.05
+flicker_speed = 1.2
+phase_offset = 2.6
+
+[node name="LightmapGI" type="LightmapGI" parent="." index="14" unique_id=868441635]
+quality = 2

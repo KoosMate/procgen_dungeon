@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://b6mshgggphu2a"]
+
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="1_6y3pv"]
+[ext_resource type="Script" uid="uid://078my8wwr425" path="res://src/ui/main_menu.gd" id="1_y0o6t"]
+[ext_resource type="PackedScene" uid="uid://cuxtogere30yq" path="res://src/ui/options_menu.tscn" id="3_q2171"]
+[ext_resource type="PackedScene" uid="uid://ck7r3xnvqd8ml" path="res://src/ui/credits_menu.tscn" id="3_crdmn"]
+[ext_resource type="PackedScene" uid="uid://cvgb67pkunfsr" path="res://src/ui/popup_areyousure.tscn" id="4_p2bdm"]
+[ext_resource type="Texture2D" path="res://graphics/menu/dungeon background 4.png" id="7_background"]
+[ext_resource type="StyleBox" uid="uid://63jehe1k43vc" path="res://src/ui/theme/glass_panel.tres" id="panel_style"]
+
+[node name="MainMenu" type="Control" unique_id=1225512842 node_paths=PackedStringArray("quit_game_popup")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_6y3pv")
+script = ExtResource("1_y0o6t")
+start_level_path = "res://src/levels/hub_world.tscn"
+options_scene = ExtResource("3_q2171")
+credits_scene = ExtResource("3_crdmn")
+quit_game_popup = NodePath("SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/QuitButton/QuitPopUp")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1491768778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 68
+theme_override_constants/margin_top = 52
+theme_override_constants/margin_right = 68
+theme_override_constants/margin_bottom = 52
+
+[node name="Layout" type="HBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="BrandColumn" type="MarginContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = -30
+theme_override_constants/margin_top = -30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 0
+
+[node name="Brand" type="PanelContainer" parent="SafeArea/Layout/BrandColumn"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("panel_style")
+
+[node name="Padding" type="MarginContainer" parent="SafeArea/Layout/BrandColumn/Brand"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="BrandContent" type="VBoxContainer" parent="SafeArea/Layout/BrandColumn/Brand/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="SafeArea/Layout/BrandColumn/Brand/Padding/BrandContent"]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+theme_override_constants/line_spacing = -10
+text = "DUNGEON\nCRAWLER"
+
+[node name="Accent" type="ColorRect" parent="SafeArea/Layout/BrandColumn/Brand/Padding/BrandContent"]
+custom_minimum_size = Vector2(104, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.76, 0.65, 0.43, 1)
+
+[node name="Mantra" type="Label" parent="SafeArea/Layout/BrandColumn/Brand/Padding/BrandContent"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+theme_override_colors/font_color = Color(0.76, 0.65, 0.43, 1)
+text = "Made by Koós Máté"
+
+[node name="MenuColumn" type="MarginContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MenuPanel" type="PanelContainer" parent="SafeArea/Layout/MenuColumn" unique_id=645867063]
+custom_minimum_size = Vector2(390, 480)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("panel_style")
+
+[node name="MarginContainer" type="MarginContainer" parent="SafeArea/Layout/MenuColumn/MenuPanel" unique_id=27095510]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 34
+
+[node name="MenuContent" type="VBoxContainer" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer" unique_id=1335884119]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent"]
+layout_mode = 2
+theme_type_variation = &"MenuHeadline"
+text = "MAIN MENU"
+
+[node name="Divider" type="HSeparator" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent"]
+layout_mode = 2
+theme_type_variation = &"MenuDivider"
+
+[node name="Buttons" type="VBoxContainer" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="StartButton" type="Button" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons" unique_id=12800829]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuPrimaryButton"
+text = "BEGIN ADVENTURE"
+alignment = 0
+
+[node name="OptionsButton" type="Button" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons" unique_id=2130080433]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "OPTIONS"
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "CREDITS"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons" unique_id=1159000299]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "QUIT"
+alignment = 0
+
+[node name="QuitPopUp" parent="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/QuitButton" unique_id=943637353 instance=ExtResource("4_p2bdm")]
+unique_name_in_owner = true
+visible = false
+label_text = "Are you sure you want to quit the game?"
+
+[connection signal="pressed" from="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="yes_pressed" from="SafeArea/Layout/MenuColumn/MenuPanel/MarginContainer/MenuContent/Buttons/QuitButton/QuitPopUp" to="." method="_on_popup_panel_yes_pressed"]

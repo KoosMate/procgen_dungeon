@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b0jyogo5ptnc2" path="res://src/ui/pausable_windows/pausable_window.tscn" id="1_pwind"]
+[ext_resource type="Script" path="res://src/ui/pausable_windows/skill_tree/skill_tree_control.gd" id="3_stctl"]
+[ext_resource type="StyleBox" uid="uid://63jehe1k43vc" path="res://src/ui/theme/glass_panel.tres" id="5_style"]
+[ext_resource type="Script" path="res://src/ui/close_button.gd" id="6_close"]
+[ext_resource type="Texture2D" uid="uid://725bes7byrn0" path="res://graphics/ui/pixel_art_icons/25.png" id="7_gold"]
+
+[node name="SkillTreeScreen" instance=ExtResource("1_pwind")]
+opening_source = NodePath("/root/SkillTree")
+
+[node name="PauseControl" parent="." index="0"]
+script = ExtResource("3_stctl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseControl" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseControl/VBoxContainer" index="0"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 5
+
+[node name="BackButton" type="Button" parent="PauseControl/VBoxContainer/MarginContainer" index="0"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+tooltip_text = "Close"
+script = ExtResource("6_close")
+
+[node name="Skills" type="MarginContainer" parent="PauseControl/VBoxContainer" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="PauseControl/VBoxContainer/Skills" index="0"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_style")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseControl/VBoxContainer/Skills/PanelContainer" index="0"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer" index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Label" type="Label" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer/MarginContainer2" index="0"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_type_variation = &"PanelTitle"
+text = "Arcane Training"
+
+[node name="Subtitle" type="Label" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer" index="1"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+theme_override_font_sizes/font_size = 20
+text = "Choose a Skill"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer/MarginContainer" index="0"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="GoldDisplay" type="HBoxContainer" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" index="0"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 8
+
+[node name="GoldIcon" type="TextureRect" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/GoldDisplay" index="0"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/GoldDisplay" index="1"]
+layout_mode = 2
+theme_type_variation = &"GlassLabel"
+vertical_alignment = 1
+
+[node name="Branches" type="HBoxContainer" parent="PauseControl/VBoxContainer/Skills/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[connection signal="pressed" from="PauseControl/VBoxContainer/MarginContainer/BackButton" to="." method="toggle_window"]

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cvgb67pkunfsr"]
+
+[ext_resource type="Script" uid="uid://dgsu0y3k8bigj" path="res://src/ui/popup_areyousure.gd" id="1_oyjci"]
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="3_theme"]
+
+[node name="PopupPanel" type="PopupPanel"]
+auto_translate_mode = 1
+size = Vector2i(480, 220)
+visible = true
+transparent_bg = true
+wrap_controls = true
+theme = ExtResource("3_theme")
+theme_type_variation = &"MenuConfirmPopup"
+script = ExtResource("1_oyjci")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 26
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Eyebrow" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuEyebrow"
+text = "CONFIRM ACTION"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89, 0.85, 0.75, 1)
+text = "Are you sure you want to quit the game?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Divider" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuDivider"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="YesButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "YES"
+
+[node name="NoButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 2
+theme_type_variation = &"MenuPrimaryButton"
+text = "NO"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/NoButton" to="." method="_on_no_button_pressed"]

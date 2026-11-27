@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://daf4mld8ctrdn"]
+
+[ext_resource type="Script" uid="uid://dlaa7xody00xe" path="res://src/levels/base_level.gd" id="1_y8cai"]
+[ext_resource type="Environment" uid="uid://c5tbc3c23tii" path="res://src/levels/world_env.tres" id="4_yafs5"]
+[ext_resource type="PackedScene" uid="uid://db40efa1xld41" path="res://src/player/player.tscn" id="9_12c1m"]
+[ext_resource type="PackedScene" uid="uid://bjb7naxisga1p" path="res://src/ui/pausable_windows/main_pause_menu.tscn" id="12_2cmqb"]
+[ext_resource type="PackedScene" uid="uid://1huyrk3vo2qv" path="res://src/ui/pausable_windows/inventory/inventory_screen.tscn" id="12_a47hl"]
+[ext_resource type="PackedScene" uid="uid://ccc4s1p8hk38y" path="res://src/ui/player_hud.tscn" id="12_vtlk6"]
+[ext_resource type="PackedScene" uid="uid://cwqk8m2nvfy4t" path="res://src/ui/pausable_windows/crafting/crafting_screen.tscn" id="13_crftw"]
+[ext_resource type="PackedScene" uid="uid://cg0mev8rsx2qn" path="res://src/ui/pausable_windows/game_over_screen.tscn" id="14_gover"]
+
+[sub_resource type="Animation" id="Animation_l102u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScreenTransition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_v8fkn"]
+resource_name = "fade_from_black"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScreenTransition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 0.5),
+"transitions": PackedFloat32Array(1, 3.73213),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerHUD:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.433333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vkjmn"]
+_data = {
+&"RESET": SubResource("Animation_l102u"),
+&"fade_from_black": SubResource("Animation_v8fkn")
+}
+
+[node name="BaseLevel" type="Node" unique_id=607952884 node_paths=PackedStringArray("player")]
+process_mode = 1
+script = ExtResource("1_y8cai")
+player = NodePath("Player")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1470694006]
+environment = ExtResource("4_yafs5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1978439031]
+transform = Transform3D(1, 0, 0, 0, -0.328867, 0.944376, 0, -0.944376, -0.328867, -12.5758, 15.6798, -22.9052)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.3
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.5
+shadow_blur = 1.5
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 30.0
+
+[node name="Player" parent="." unique_id=1623894568 instance=ExtResource("9_12c1m")]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0, 0)
+
+[node name="PlayerHUD" parent="." unique_id=1731936834 instance=ExtResource("12_vtlk6")]
+layer = 0
+
+[node name="MainPauseMenu" parent="." unique_id=654655365 instance=ExtResource("12_2cmqb")]
+
+[node name="InventoryScreen" parent="." unique_id=1325686075 instance=ExtResource("12_a47hl")]
+
+[node name="CraftingScreen" parent="." unique_id=1522013612 instance=ExtResource("13_crftw")]
+
+[node name="GameOverScreen" parent="." unique_id=1775588135 instance=ExtResource("14_gover")]
+
+[node name="ScreenTransition" type="ColorRect" parent="." unique_id=1954967775]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=586413134]
+libraries/ = SubResource("AnimationLibrary_vkjmn")

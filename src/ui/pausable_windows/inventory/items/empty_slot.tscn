@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cv0ktvc4egjod"]
+
+[ext_resource type="PackedScene" uid="uid://bix05xid2w6wu" path="res://src/ui/pausable_windows/inventory/items/equipment_item_slot.tscn" id="1_w24yc"]
+
+[node name="EmptySlot" unique_id=413702568 instance=ExtResource("1_w24yc")]
+script = null
+
+[node name="ItemIcon" parent="MarginContainer/BG" index="0"]
+layout_mode = 0

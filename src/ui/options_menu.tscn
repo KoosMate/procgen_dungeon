@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cuxtogere30yq"]
+
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="1_cqlcu"]
+[ext_resource type="Script" uid="uid://b6c0q0c27gsm3" path="res://src/ui/options_menu.gd" id="1_mnel8"]
+[ext_resource type="PackedScene" path="res://src/ui/popup_areyousure.tscn" id="5_reset"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_cqlcu")
+script = ExtResource("1_mnel8")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.095, 0.09, 0.075, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 42
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"MenuGlassPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Eyebrow" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuEyebrow"
+text = "SETTINGS"
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuHeadline"
+text = "Options"
+
+[node name="Divider" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuDivider"
+
+[node name="VideoButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "VIDEO"
+alignment = 0
+
+[node name="ResetProgressButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "RESET PROGRESS"
+alignment = 0
+
+[node name="ResetProgressPopup" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ResetProgressButton" instance=ExtResource("5_reset")]
+unique_name_in_owner = true
+visible = false
+label_text = "Reset all progress permanently? Gold, materials, items, equipment and skills will be cleared. You will start with a wooden sword and starting potions. Video settings will be kept."
+
+[node name="ResetStatus" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MenuActionButton"
+text = "BACK"
+alignment = 0
+
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/VideoButton" to="." method="_on_video_button_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ResetProgressButton" to="." method="_on_reset_progress_pressed"]
+[connection signal="yes_pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ResetProgressButton/ResetProgressPopup" to="." method="_on_reset_confirmed"]
+[connection signal="close_requested" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ResetProgressButton/ResetProgressPopup" to="." method="_on_reset_cancelled"]

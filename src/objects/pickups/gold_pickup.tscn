@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/objects/pickups/gold_pickup.gd" id="1_pickup"]
+[ext_resource type="PackedScene" uid="uid://t3lhqg5xeohs" path="res://graphics/3d/kaykit_dungeon/coin.gltf" id="2_coin"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.4
+
+[node name="GoldPickup" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_pickup")
+
+[node name="Visual" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="CoinMesh" parent="Visual" instance=ExtResource("2_coin")]
+transform = Transform3D(0.5, 0, 0, 0, 0, 0.5, 0, -0.5, 0, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("SphereShape3D_pickup")

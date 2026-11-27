@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bphqcai1rfywy"]
+
+[ext_resource type="PackedScene" uid="uid://beshn105mf0j0" path="res://src/interactables/interactable.tscn" id="1_edxn7"]
+[ext_resource type="Script" uid="uid://b0xct4uwvpmxo" path="res://src/interactables/dialogue_interactable.gd" id="2_avfnb"]
+
+[node name="DialogueInteractable" instance=ExtResource("1_edxn7")]
+script = ExtResource("2_avfnb")
+dialogue_res = null
+dialogue_start = "start"
+interaction_text = "Talk"

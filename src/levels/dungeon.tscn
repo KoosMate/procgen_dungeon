@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cknb3f4krhrea"]
+
+[ext_resource type="PackedScene" uid="uid://daf4mld8ctrdn" path="res://src/levels/base_level.tscn" id="1_2iyli"]
+[ext_resource type="PackedScene" uid="uid://bpqa61r1a6717" path="res://src/levels/generated_dungeon_level.tscn" id="2_gi0y6"]
+[ext_resource type="Script" uid="uid://dwn404c0oo8p4" path="res://src/levels/generation/dungeon_generation_settings.gd" id="3_4b0lo"]
+[ext_resource type="Script" uid="uid://dcqf1chcbaty2" path="res://src/levels/dungeon_run_config.gd" id="5_wy6kf"]
+
+[sub_resource type="Resource" id="Resource_a6ixa"]
+resource_local_to_scene = true
+resource_name = "Generation Settings"
+script = ExtResource("3_4b0lo")
+
+[sub_resource type="Resource" id="Resource_q23ox"]
+resource_local_to_scene = true
+resource_name = "Run Configuration"
+script = ExtResource("5_wy6kf")
+
+[node name="Dungeon" unique_id=1281797729 instance=ExtResource("1_2iyli")]
+location_name = "Dungeon"
+
+[node name="Player" parent="." index="2" unique_id=1623894568]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0.98043, 2, 0.627018)
+
+[node name="GeneratedLevel" parent="." index="3" unique_id=682557707 instance=ExtResource("2_gi0y6")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+generation_settings = SubResource("Resource_a6ixa")
+run_config = SubResource("Resource_q23ox")

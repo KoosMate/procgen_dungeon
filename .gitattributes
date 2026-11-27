@@ -1,0 +1,24 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Git LFS tracking for binary graphical assets. Godot text resources and import
+# metadata such as .gltf, .tres, and .import remain in regular Git.
+graphics/**/*.bin filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.blend filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.glb filter=lfs diff=lfs merge=lfs -text
+
+graphics/**/*.png filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.webp filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.tga filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.exr filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.hdr filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.dds filter=lfs diff=lfs merge=lfs -text
+
+graphics/**/*.psd filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.kra filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.otf filter=lfs diff=lfs merge=lfs -text
+graphics/**/*.pdf filter=lfs diff=lfs merge=lfs -text

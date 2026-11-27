@@ -1,0 +1,8 @@
+~ blacksmith_start
+Blacksmith: Back again, eh? Looking to hammer out some fresh gear or bring your old tools up to scratch?
+- Craft new item
+	Blacksmith: Step up to the anvil then, let's see what we can make.
+	do Crafting.request_open()
+- Leave
+	Blacksmith: Alright, bye.
+=> END

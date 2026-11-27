@@ -1,0 +1,15 @@
+~ town_wizard_start
+Town Wizard: The path to true strength lies within. Are you ready to train your body and mind, and grow beyond your limits?
+- Learn new Skills
+	Town Wizard: Step closer, and let your gold buy you knowledge.
+	do SkillTree.request_open()
+- Reset stats (Refunds gold)
+	Town Wizard: This will undo everything you have learned and return your gold. Are you certain?
+	- Yes, reset them
+		do SkillTree.reset()
+		Town Wizard: Very well, your stats are reset.
+	- On second thought, no
+		Town Wizard: A wise hesitation.
+- Leave
+	Town Wizard: Alright, bye.
+=> END

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://73jm5qjy52vq"]
+
+[ext_resource type="Script" uid="uid://dve0k8x3xv383" path="res://dialogue/balloon.gd" id="1_36de5"]
+[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
+[ext_resource type="Theme" uid="uid://c60dt2fr1jxb0" path="res://graphics/themes/main_theme.tres" id="2_ioa2b"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="StyleBox" uid="uid://63jehe1k43vc" path="res://src/ui/theme/glass_panel.tres" id="panel_style"]
+
+[node name="NpcDialogue" type="CanvasLayer" unique_id=1076301012]
+layer = 100
+script = ExtResource("1_36de5")
+
+[node name="Balloon" type="Control" parent="." unique_id=1524701996]
+unique_name_in_owner = true
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ioa2b")
+
+[node name="Panel" type="Panel" parent="Balloon" unique_id=1767800141]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -196.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("panel_style")
+
+[node name="Dialogue" type="MarginContainer" parent="Balloon/Panel" unique_id=61346963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/Panel/Dialogue" unique_id=332912302]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/Panel/Dialogue/MarginContainer" unique_id=1784911214]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/Panel/Dialogue/MarginContainer/VBoxContainer" unique_id=480344602]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("2_ioa2b")
+theme_type_variation = &"DialogueSpeaker"
+bbcode_enabled = true
+text = "Character"
+fit_content = true
+scroll_active = false
+
+[node name="SpeakerDivider" type="HSeparator" parent="Balloon/Panel/Dialogue/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"MenuDivider"
+
+[node name="DialogueLabel" parent="Balloon/Panel/Dialogue/MarginContainer/VBoxContainer" unique_id=1950212427 instance=ExtResource("2_a8ve6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Dialogue..."
+
+[node name="Responses" type="MarginContainer" parent="Balloon" unique_id=1359340281]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -672.0
+offset_top = -620.0
+offset_right = -32.0
+offset_bottom = -199.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/Responses" unique_id=830700182 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+process_mode = 2
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+script = ExtResource("3_72ixx")
+response_template = NodePath("ResponseExample")
+
+[node name="ResponseExample" type="Button" parent="Balloon/Responses/ResponsesMenu" unique_id=1616578936]
+custom_minimum_size = Vector2(320, 54)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"MenuActionButton"
+
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
+[connection signal="response_selected" from="Balloon/Responses/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

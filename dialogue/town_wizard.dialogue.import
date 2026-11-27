@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d2stw5q1thj0f"
+path="res://.godot/imported/town_wizard.dialogue-460ae445a0dad72c721e77e09bff7dc7.tres"
+
+[deps]
+
+source_file="res://dialogue/town_wizard.dialogue"
+dest_files=["res://.godot/imported/town_wizard.dialogue-460ae445a0dad72c721e77e09bff7dc7.tres"]
+
+[params]
+
+defaults=true
